@@ -62,11 +62,11 @@ h1{font-size:clamp(24px,3vw,34px);line-height:1.05;margin:0;font-weight:600;text
 .help{position:absolute;left:12px;bottom:14px;color:var(--mute);font-size:13px;margin:0;max-width:60%;background:color-mix(in srgb,var(--bg) 85%,transparent);padding:4px 8px;border-radius:6px}
 .side{grid-area:s;position:sticky;top:0;max-height:100vh;overflow:auto;border-left:1px solid var(--line);padding:18px 20px 28px;display:flex;flex-direction:column;gap:18px}
 .side h2{font-size:13px;font-weight:600;color:var(--mute);margin:0 0 8px}
-.legend{display:flex;flex-wrap:wrap;gap:4px}
-.legend button{display:flex;align-items:center;gap:8px;min-height:36px;border:1px solid var(--line);border-radius:999px;background:var(--bg);color:var(--ink);font:inherit;font-size:14px;text-align:left;padding:4px 12px;cursor:pointer}
-.legend button:hover{background:var(--panel)}
+.legend{display:flex;flex-wrap:wrap;gap:2px 14px}
+.legend button{display:flex;align-items:center;gap:7px;min-height:32px;border:0;border-radius:4px;background:none;color:var(--ink);font:inherit;font-size:14px;text-align:left;padding:2px 6px;cursor:pointer}
+.legend button:hover{text-decoration:underline}
 .legend button:focus-visible{outline:2px solid var(--ink)}
-.legend button[aria-pressed=true]{background:var(--panel);border-color:var(--ink)}
+.legend button[aria-pressed=true]{font-weight:600;text-decoration:underline}
 .legend .n{color:var(--mute);font-variant-numeric:tabular-nums}
 .legend.filtering button[aria-pressed=false]{opacity:.45}
 .card{padding-top:2px}
@@ -226,12 +226,12 @@ function draw(){
   for(const r of rm){const on=r.s&&(r.s.ver||prelim);ctx.beginPath();path(r.f);ctx.fillStyle=on?colorOf(r.s.cat):fillOf(sel);
    const act=!selR||(selR.f?selR.f===r.f:selR.s===r.s);ctx.globalAlpha=(on?1:.5)*(act?1:.22);ctx.fill();ctx.globalAlpha=1;
    ctx.strokeStyle=css('--edge');ctx.lineWidth=.9;ctx.stroke()}
-  if(hover&&hover.region&&!(selR&&selR.f===hover.region.f))outline(hover.region.f,1.8,css('--ink'));
+  if(hover&&hover.reg&&!(selR&&selR.f===hover.reg.f))outline(hover.reg.f,1.8,css('--ink'));
   const hl=selR?rm.filter(r=>selR.f?selR.f===r.f:selR.s===r.s):[];
   if(hl.length){for(const r of hl)outline(r.f,4,css('--ink'));for(const r of hl)outline(r.f,2.2,css('--sel'))}
   else if(sel.f){outline(sel.f,3,css('--ink'));outline(sel.f,1.6,css('--sel'))}}
  else if(sel&&sel.f){outline(sel.f,4,css('--ink'));outline(sel.f,2.2,css('--sel'))}
- if(hover&&hover.f&&!hover.region&&hover!==sel)outline(hover.f,1.8,css('--ink'));
+ if(hover&&hover.f&&!hover.reg&&hover!==sel)outline(hover.f,1.8,css('--ink'));
  const ctr=proj.invert([W/2,H/2]);ents.forEach(e=>e.px=null);
  for(const e of markers.concat(ents.filter(e=>e.small))){const p=e.coords||e.c;if(!shown(e)||!p||d3.geoDistance(p,ctr)>1.53)continue;const [x,y]=proj(p);
   const r=(e===sel?6.5:e===hover?6:4.5)*Math.min(1.6,Math.max(1,Math.sqrt(k)));
@@ -243,7 +243,7 @@ function tick(){if(spin&&!hover&&!sel){const r=proj.rotate();proj.rotate([r[0]+.
 function hit(mx,my){
  for(const e of markers.concat(ents.filter(e=>e.small)))if(e.px&&Math.hypot(e.px[0]-mx,e.px[1]-my)<=e.px[2]+5)return e;
  const p=proj.invert([mx,my]);if(!p||d3.geoDistance(p,proj.invert([W/2,H/2]))>1.57)return null;
- if(drillable(sel))for(const r of rmapOf(sel))if(inB(r.f.b,p)&&d3.geoContains(r.f,p))return{region:r};
+ if(drillable(sel))for(const r of rmapOf(sel))if(inB(r.f.b,p)&&d3.geoContains(r.f,p))return{reg:r};
  for(const f of feats)if(inB(f.b,p)&&d3.geoContains(f,p))return byIso[f.id]||{name:f.properties.n,none:true,f};return null}
 function attach(){for(const e of ents){e.f=null;e.small=false;e.rmap=null}for(const f of feats){const e=byIso[f.id];if(e){e.f=f;if(d3.geoArea(f)<1.6e-4){e.small=true;e.c=d3.geoCentroid(f)}}}
  for(const e of ents)if(!e.f&&!e.coords&&e.iso==null)e.off=true}
@@ -256,7 +256,7 @@ const brief=e=>e.row&&(e.ver||prelim)?[['Казино',g(e.row,/онлайн.к�
 function placeTip(mx,my){tip.style.display='block';const tw=tip.offsetWidth,th=tip.offsetHeight;let x=mx+16,y=my+16;if(x+tw>W-8)x=mx-tw-16;if(y+th>H-8)y=Math.max(8,my-th-16);tip.style.left=Math.max(8,x)+'px';tip.style.top=y+'px'}
 function showTip(e,mx,my){
  if(!e){tip.style.display='none';return}tip.replaceChildren();
- if(e.region){const r=e.region;tip.append(el('h3',null,r.f.ru),el('div','lv',(REG_LABEL[sel.iso]||'Регион')+' · '+sel.name));
+ if(e.reg){const r=e.reg;tip.append(el('h3',null,r.f.ru),el('div','lv',(REG_LABEL[sel.iso]||'Регион')+' · '+sel.name));
   if(r.s&&(r.s.ver||prelim)){tip.append(chip(r.s),kv(brief(r.s)))}else tip.append(chip(sel,'Отдельной строки нет — режим страны'));
   tip.append(el('div','hint',selR&&selR.f===r.f?'Клик по пустому месту — назад к стране':'Клик — данные региона'));placeTip(mx,my);return}
  tip.append(el('h3',null,e.name));
@@ -325,10 +325,10 @@ const zoom=d3.zoom().scaleExtent([.8,10]).clickDistance(5).on('start',()=>{spin=
 zoom.filter(ev=>!ev.target.closest('.ctrl')&&(!ev.ctrlKey||ev.type==='wheel')&&!ev.button);
 const sw=d3.select(box).call(zoom).on('dblclick.zoom',null);last=d3.zoomIdentity;
 box.addEventListener('pointermove',ev=>{if(ev.buttons)return;const r=box.getBoundingClientRect(),x=ev.clientX-r.left,y=ev.clientY-r.top;const e=hit(x,y);
- const same=e&&hover&&e.region&&hover.region?e.region.f===hover.region.f:e===hover;if(!same){hover=e;dirty=true}showTip(e,x,y)});
+ const same=e&&hover&&e.reg&&hover.reg?e.reg.f===hover.reg.f:e===hover;if(!same){hover=e;dirty=true}showTip(e,x,y)});
 box.addEventListener('pointerleave',()=>{hover=null;showTip(null);dirty=true});
 box.addEventListener('click',ev=>{if(ev.target.closest('.ctrl'))return;const r=box.getBoundingClientRect();const h=hit(ev.clientX-r.left,ev.clientY-r.top);spin=false;tip.style.display='none';
- if(h&&h.region){if(!(selR&&selR.f===h.region.f))selectRegion({f:h.region.f,s:h.region.s});return}
+ if(h&&h.reg){if(!(selR&&selR.f===h.reg.f))selectRegion({f:h.reg.f,s:h.reg.s});return}
  const clickable=h&&!h.none&&(shown(h)||(h.sub&&h.sub.some(s=>s.ver||prelim)));
  if(clickable){if(h!==sel){enterCountry(h);if(matchMedia('(max-width:900px)').matches)card.scrollIntoView({behavior:'smooth',block:'start'})}else if(selR){selR=null;showCountry(sel);dirty=true}return}
  if(selR){selR=null;showCountry(sel);dirty=true;return}
