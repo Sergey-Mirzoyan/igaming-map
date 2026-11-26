@@ -142,6 +142,8 @@ const css=n=>COL[n]||(probe.style.color='var('+n+')',getComputedStyle(probe).col
 const theme=()=>{COL={};const c={};for(const n of ['--land','--edge','--ink','--sel','--line','--mute','--bg','--ocean','--grey','--kb','--b','--c','--soon','--banon','--ban','--susp'])c[n]=css(n);COL=c};
 const norm=s=>String(s||'').toLowerCase().replace(/ё/g,'е').replace(/\(.*?\)/g,'').replace(/[—–-]/g,' ').replace(/[^a-zа-я0-9 ]/g,'').replace(/\s+/g,' ').trim();
 const iso=n=>{const k=norm(n);return ALIAS[k]||DICT[k]||null};
+const RU={};for(const [n,i] of Object.entries(DICT))if(!RU[i]||n.length<RU[i].length)RU[i]=n;
+const ruName=(id,en)=>RU[id]?RU[id].replace(/(^|\s)\S/g,m=>m.toUpperCase()):en;
 const markOf=n=>{const k=norm(n);for(const m in MARK)if(k.startsWith(m))return MARK[m];return null};
 const catOf=s=>{s=String(s||'').toLowerCase();
  if(/запрещено полностью|полный запрет/.test(s))return'ban';if(/онлайн запрещ/.test(s))return'banon';if(/приостан/.test(s))return'susp';if(/сер/.test(s))return'grey';
@@ -244,7 +246,7 @@ function hit(mx,my){
  for(const e of markers.concat(ents.filter(e=>e.small)))if(e.px&&Math.hypot(e.px[0]-mx,e.px[1]-my)<=e.px[2]+5)return e;
  const p=proj.invert([mx,my]);if(!p||d3.geoDistance(p,proj.invert([W/2,H/2]))>1.57)return null;
  if(drillable(sel))for(const r of rmapOf(sel))if(inB(r.f.b,p)&&d3.geoContains(r.f,p))return{reg:r};
- for(const f of feats)if(inB(f.b,p)&&d3.geoContains(f,p))return byIso[f.id]||{name:f.properties.n,none:true,f};return null}
+ for(const f of feats)if(inB(f.b,p)&&d3.geoContains(f,p))return byIso[f.id]||{name:ruName(f.id,f.properties.n),none:true,f};return null}
 function attach(){for(const e of ents){e.f=null;e.small=false;e.rmap=null}for(const f of feats){const e=byIso[f.id];if(e){e.f=f;if(d3.geoArea(f)<1.6e-4){e.small=true;e.c=d3.geoCentroid(f)}}}
  for(const e of ents)if(!e.f&&!e.coords&&e.iso==null)e.off=true}
 
@@ -261,7 +263,7 @@ function showTip(e,mx,my){
   tip.append(el('div','hint',selR&&selR.f===r.f?'Клик по пустому месту — назад к стране':'Клик — данные региона'));placeTip(mx,my);return}
  tip.append(el('h3',null,e.name));
  const lv=e.parent?e.lvl+' · '+e.parent:e.sub&&e.sub.length?(e.row?'':'Только региональные строки · ')+e.sub.length+' рег. в базе':(e.region||'');
- if(e.none||(!e.ver&&!prelim)){tip.append(el('div','lv',e.none?'Нет в базе':'Не проверено по первоисточникам'))}else{if(lv)tip.append(el('div','lv',lv));tip.append(chip(e),kv(brief(e)));
+ if(e.none||(!e.ver&&!prelim)){tip.append(el('div','lv','Не проверено по первоисточникам'))}else{if(lv)tip.append(el('div','lv',lv));tip.append(chip(e),kv(brief(e)));
   const h=el('div','hint');if(e===sel)h.textContent=drillable(e)?'Клик по региону — его данные':'Клик по пустому месту — назад';else{if(e.report)h.append(el('b',null,'Есть отчёт'),document.createTextNode(' · '));h.append(document.createTextNode(drillable(e)?'клик — карточка и регионы':'клик — карточка'))}tip.append(h)}
  placeTip(mx,my)}
 const card=document.getElementById('card'),det=document.getElementById('details');
@@ -276,7 +278,7 @@ function showDetails(row,title){det.replaceChildren();if(!row){det.hidden=true;r
 function emptyCard(){card.replaceChildren(el('p','empty','Наведите на страну, чтобы увидеть строку из базы. Клик откроет карточку со ссылкой на отчёт, а у стран с региональными данными — карту регионов.'));showDetails(null)}
 function showCountry(e){
  card.replaceChildren();if(!e){emptyCard();return}
- if(e.none){card.append(el('h3',null,e.name),el('p','lv','Этой страны пока нет в базе.'));showDetails(null);return}
+ if(e.none){card.append(chip(null),el('h3',null,e.name),el('p','lv','Юрисдикция ещё не проверена по первоисточникам — данных по ней на карте нет.'));showDetails(null);return}
  card.append(chip(e),el('h3',null,e.name));
  if(!e.ver){card.append(el('p','norep',prelim?'Строка есть в базе, но ещё не проверена по первоисточникам — данные предварительные.':'Строка есть в базе, но ещё не проверена по первоисточникам.'));if(!prelim&&!(e.sub&&e.sub.some(x=>x.ver))){showDetails(null);return}}
  const lv=[(e.lvl||(e.row?g(e.row,/^уровень/):'')).replace(/^страна$/i,''),e.parent||(e.row&&g(e.row,/^страна$/)!==e.name?g(e.row,/^страна$/):''),e.region].filter(Boolean).join(' · ');if(lv)card.append(el('p','lv',lv));
