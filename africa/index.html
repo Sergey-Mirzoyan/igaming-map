@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Африка: досье стран</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap">
+<style>
+/* VOICE work: a calm, exact BD reference, same family as the igaming-map globe
+   IDEA a country dossier folder in a licensing office: tabbed dividers, one sheet per topic
+   PICTURE the jurisdiction status card + the brand search-demand bars on the first screen
+   COLOUR white ground, black ink, safety yellow for the active tab, legal-status colours from the map
+   TYPE Hanken Grotesk throughout
+   LAYOUT header with country tabs, sticky row of section tabs, one section visible at a time; stacks on phones */
+:root{color-scheme:light dark;
+ --bg:light-dark(#ffffff,#161615);--ink:light-dark(#111111,#ededea);--mute:light-dark(#5d5d58,#a3a39d);
+ --line:light-dark(#e4e4e0,#2e2e2b);--panel:light-dark(#f6f6f3,#1f1f1d);--sel:#ffe600;
+ --kb:#0b8457;--b:#2563eb;--grey:#a8763e;--unreg:#56657d;--ban:#b91c1c;--soon:#f59e0b;
+ --flag:light-dark(#fff3cd,#3a3216)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:120px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit;text-underline-offset:2px}
+.top{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-end;justify-content:space-between;padding:20px max(3vw,16px) 0}
+h1{font-size:clamp(26px,3vw,36px);line-height:1.05;letter-spacing:-.02em;margin:0;font-weight:600;text-wrap:balance}
+.sub{margin:6px 0 14px;color:var(--mute);font-size:14px}
+.ctabs{display:flex;gap:6px;flex-wrap:wrap;padding:0 max(3vw,16px);border-bottom:1px solid var(--line)}
+.ctabs button{font:inherit;font-weight:600;font-size:17px;min-height:46px;padding:0 18px;border:1px solid var(--line);border-bottom:0;border-radius:10px 10px 0 0;background:var(--panel);color:var(--mute);cursor:pointer}
+.ctabs button[aria-selected=true]{background:var(--sel);color:#111;border-color:var(--sel)}
+.ctabs button:focus-visible,.stabs button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.stabs{position:sticky;top:0;z-index:4;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:4px;overflow-x:auto;padding:8px max(3vw,16px);scrollbar-width:thin}
+.stabs button{flex:none;font:inherit;font-size:15px;min-height:44px;padding:0 14px;border:0;border-radius:8px;background:none;color:var(--ink);cursor:pointer;white-space:nowrap}
+.stabs button:hover{background:var(--panel)}
+.stabs button[aria-selected=true]{background:var(--ink);color:var(--bg);font-weight:600}
+main{padding:clamp(20px,3vw,40px) max(3vw,16px) 64px;max-width:1240px}
+section[hidden]{display:none}
+h2{font-size:clamp(24px,2.6vw,32px);line-height:1.1;letter-spacing:-.02em;margin:0 0 6px;font-weight:600;text-wrap:balance}
+h3{font-size:19px;margin:32px 0 10px;font-weight:600}
+.lede{font-size:17px;max-width:70ch;margin:0 0 20px}
+p,li{max-width:78ch}
+.muted{color:var(--mute);font-size:14px}
+.grid2{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:start}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:18px 0 8px}
+.figs div{background:var(--bg);padding:14px 16px}
+.figs b{display:block;font-size:clamp(22px,2.4vw,28px);line-height:1.1;font-weight:600;white-space:nowrap}
+.figs span{font-size:13px;color:var(--mute)}
+.card{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:18px 20px}
+.card h4{margin:0 0 12px;font-size:15px;color:var(--mute);font-weight:500}
+.st{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 14px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.st:first-of-type{border-top:0}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;padding:3px 10px;border-radius:99px;white-space:nowrap;color:#fff}
+.p-ok{background:var(--kb)}.p-mix{background:var(--b)}.p-grey{background:var(--grey)}.p-ban{background:var(--ban)}.p-unk{background:var(--unreg)}.p-soon{background:var(--soon);color:#111}
+.bars{display:grid;gap:6px}
+.bar{display:grid;grid-template-columns:8.5em minmax(0,1fr) 3.2em;gap:10px;align-items:center;font-size:14px}
+.bar i{display:block;height:18px;border-radius:3px;background:var(--mute);opacity:.55}
+.bar.hi i{background:var(--ink);opacity:1}
+.bar em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tw{overflow-x:auto;margin:8px 0 6px;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th{background:#1f3864;color:#fff;text-align:left;font-weight:600;padding:9px 10px;vertical-align:bottom}
+td{padding:8px 10px;border-top:1px solid var(--line);vertical-align:top}
+tbody tr:nth-child(even) td{background:var(--panel)}
+td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.nw{white-space:nowrap}
+blockquote{margin:12px 0 4px;padding:8px 14px;border-left:3px solid #8ea9db;font-style:italic;color:var(--mute);max-width:78ch}
+blockquote+p{margin-top:4px}
+.flag{background:var(--flag);border-left:4px solid #e0a800;border-radius:6px;padding:10px 14px;margin:14px 0;font-weight:600;font-size:15px;max-width:86ch}
+ol.steps{padding-left:1.4em}ol.steps li{margin:6px 0}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0 6px}
+.ctl input{height:44px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:10px;padding:0 12px;font:inherit;font-size:16px;width:min(280px,100%)}
+.chip{font:inherit;font-size:14px;min-height:40px;padding:0 12px;border:1px solid var(--line);border-radius:99px;background:var(--bg);color:var(--ink);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.qa td:first-child{font-weight:600;width:34%}
+@media(min-width:601px){#ctab{min-width:1280px}}
+.tl{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:0 16px}
+.tl dt{font-weight:600;padding:8px 0;border-top:1px solid var(--line);white-space:nowrap}
+.tl dd{margin:0;padding:8px 0;border-top:1px solid var(--line)}
+.src li{margin:4px 0}
+.dl{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;background:var(--sel);color:#111;font-weight:600;text-decoration:none}
+.dl:hover{text-decoration:underline}
+ul.tight li{margin:5px 0}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:12px;margin:10px 0}
+.kv div{border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.kv b{display:block;font-size:14px;color:var(--mute);font-weight:500;margin-bottom:2px}
+footer{padding:18px max(3vw,16px);border-top:1px solid var(--line);color:var(--mute);font-size:13px}
+@media(max-width:860px){.grid2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 6px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-top:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 6px 3px 8.5em;background:none!important}.stack td::before{content:attr(data-l);float:left;width:8em;margin-left:-8.2em;color:var(--mute);font-size:12px}.stack td:empty{display:none}.bar{grid-template-columns:6.5em minmax(0,1fr) 2.8em}.qa td:first-child{width:auto}}
+@media(prefers-reduced-motion:no-preference){.bar i{transition:width .5s ease}}
+</style>
+</head>
+<body>
+<header class="top">
+ <div>
+  <h1>Африка: досье по странам</h1>
+  <p class="sub">Проект «Африка», BD at8om · регуляторика, рынок, конкуренты, трафик · обновлено 1 декабря 2026</p>
+ </div>
+</header>
+<nav class="ctabs" role="tablist" aria-label="Страны" id="ctabs"></nav>
+<nav class="stabs" role="tablist" aria-label="Разделы" id="stabs"></nav>
+
+<main id="main">
+<div class="country" data-country="namibia" data-name="Намибия">
+
+<!-- ============ СВОДКА ============ -->
+<section data-sec="summary" data-title="Сводка">
+ <h2>Намибия: онлайн-ставки легальны только у местного букмекера, приём новых заявок закрыт</h2>
+ <p class="lede">Рынок розничный и мобильный. Онлайн-казино пока не лицензируется. С 30.11.2026 GBN не принимает заявки букмекеров, поэтому лицензиаты, которые уже получили лицензию или подали заявку до этой даты, — ограниченный круг будущих клиентов платформ.</p>
+ <div class="figs">
+  <div><b>3,17 млн</b><span>население, медиана 21,5 года</span></div>
+  <div><b>450 000+</b><span>активных игроков</span></div>
+  <div><b>N$948 млн</b><span>выручка гемблинга 2025, онлайн N$26,7 млн</span></div>
+  <div><b>81,5%</b><span>Android среди смартфонов</span></div>
+  <div><b>5%</b><span>сбор с выигрыша у букмекера</span></div>
+ </div>
+ <div class="grid2" style="margin-top:20px">
+  <div class="card">
+   <h4>Правовой статус</h4>
+   <div class="st"><span>Онлайн-ставки на спорт</span><span class="pill p-ok">Да, по лицензии букмекера</span></div>
+   <div class="st"><span>Онлайн-казино, слоты, crash</span><span class="pill p-ban">Не лицензируется (s.73)</span></div>
+   <div class="st"><span>Приём заявок букмекеров и тотализаторов</span><span class="pill p-soon">Закрыт с 30.11.2026</span></div>
+   <div class="st"><span>Лицензия поставщика ПО для at8om</span><span class="pill p-unk">Возможно нужна</span></div>
+   <div class="st"><span>Google Ads для гемблинга</span><span class="pill p-ban">Недоступен</span></div>
+   <div class="st"><span>Поправки к регламентам 2026</span><span class="pill p-unk">Обсуждаются, не приняты</span></div>
+  </div>
+  <div class="card">
+   <h4>Поисковый спрос на бренды, Google Trends, 12 мес., JSB = 100</h4>
+   <div class="bars" id="sumbars"></div>
+   <p class="muted" style="margin:10px 0 0">Доля поисковых запросов, а не визиты. Подробно — во вкладке «Трафик».</p>
+  </div>
+ </div>
+ <h3>Главное</h3>
+ <ul class="tight">
+  <li><b>Онлайн-ставки — по лицензии букмекера.</b> GECA 2018 прямо исключает ставку, принятую букмекером через средства связи, из понятия «online game».</li>
+  <li><b>Онлайн-казино лицензировать нельзя.</b> Нужны перечень онлайн-игр от министра и отдельная лицензия online game (s.73) — ни того ни другого нет.</li>
+  <li><b>Окно закрылось 30.11.2026</b> (Public Notice 007/2026): слишком много заявок, срок возобновления не назван. Наш клиент с лицензией — в редкой позиции.</li>
+  <li><b>Крупные игроки заходят:</b> Sunbet (Sun International на Bede) — с мая 2026, Betway планировал IV кв. 2026. Офшор (1xBet, Melbet и др.) принимает игроков без лицензии.</li>
+  <li><b>Локальный рынок — розничные сети:</b> JSB, Ubetting (80+ шопов), PstBet, Allbet, Oudrew-Man, Classic, Supreme. Многие уходят в онлайн — прямой B2B-спрос.</li>
+  <li><b>Регулятор недоукомплектован:</b> тендеры на систему мониторинга CEMS и систему лицензирования отменены в ноябре 2026.</li>
+ </ul>
+</section>
+
+<!-- ============ ЛИЦЕНЗИРОВАНИЕ ============ -->
+<section data-sec="licensing" data-title="Лицензирование" hidden>
+ <h2>Лицензирование: букмекер за N$10 000 + N$20 000 в год на 25 лет, но заявки сейчас не принимаются</h2>
+ <p class="lede">Gaming and Entertainment Control Act 13 of 2018 (в силе с 01.12.2021) и Gambling and Gambling Activities Regulations GN 254/2021. Цитаты — из оригинала на английском, государственном языке Намибии.</p>
+ <p><a class="dl" href="https://sergey-mirzoyan.github.io/igaming-map/africa/namibia-gambling-law.docx">Игорное законодательство Намибии — полный отчёт, Word (.docx)</a></p>
+ <div class="flag">⚑ С 30.11.2026 GBN не принимает новые заявки на лицензии букмекера и тотализатора (Public Notice 007/2026 от 17.11.2026). Срок возобновления не объявлен. Процедура ниже действует для поданных ранее заявок и для других лицензий, включая manufacturer/supplier.</div>
+
+ <h3>Регуляторы</h3>
+ <div class="tw"><table class="stack"><thead><tr><th>Орган</th><th>Роль</th><th>Контакты</th></tr></thead><tbody>
+  <tr><td><b>Gambling Board of Namibia (GBN)</b></td><td>Единый регулятор по GECA (s.5): выдача, продление, приостановка и отзыв лицензий; сборы; инспекции; реестр лиц с ограничением доступа к игре; система мониторинга (s.90). И. о. CEO — Johannes Erastus, председатель — Ben Shikongo</td><td><a href="https://www.gbn.com.na">gbn.com.na</a><br>8 Simeon Shixungileni St, Windhoek<br><span class="nw">+264 83 707 0610</span><br>info@gbn.com.na</td></tr>
+  <tr><td><b>MEFT</b> (Министерство окружающей среды, лесного хозяйства и туризма)</td><td>Министр (Indileni Daniel) издаёт регламенты (s.108), утверждает события для ставок (s.36(3)), онлайн-игры (s.73(2)), условия операций с иностранными букмекерами (s.82), лимиты числа лицензий (s.41)</td><td>meft.gov.na</td></tr>
+  <tr><td><b>Lotteries Board of Namibia</b></td><td>Лотереи и sports pool по Lotteries Act 2017. Готовит государственную лотерею (горизонт 12–24 мес.)</td><td>—</td></tr>
+  <tr><td><b>NamRA</b></td><td>Общие налоги; сертификат налоговой благонадёжности для заявки; с марта 2026 обменивается данными с GBN</td><td>namra.org.na</td></tr>
+ </tbody></table></div>
+
+ <h3>Онлайн-сегмент</h3>
+ <p><b>Ставки онлайн разрешены в рамках обычной лицензии букмекера.</b> Отдельной онлайн-лицензии для ставок нет.</p>
+ <blockquote>“online game” means a gambling game prescribed as an online game under section 73 … but excludes a bet or wager placed through communication technology with a bookmaker or an operator of a totalizator; (s.1)</blockquote>
+ <p>«Онлайн-игра» не включает ставку, сделанную через средства связи у букмекера или оператора тотализатора.</p>
+ <blockquote>A person may not engage in or make available an online game, except as authorised in terms of this Act. (s.73(1))</blockquote>
+ <p>Онлайн-игры (казино, слоты, live, crash) запрещены без разрешения. Министр должен определить, какие игры требуют лицензии, её форму и срок (s.73(2), s.108(1)(r)). Ничего из этого не издано — легального режима для онлайн-казино нет.</p>
+ <div class="flag">⚑ Перечень событий для ставок по s.36(3) не опубликован. Лицензия разрешает ставки на «prescribed events», поэтому формально круг событий не определён; на практике принимаются спорт и скачки.</div>
+ <div class="tw"><table class="stack"><thead><tr><th>Вопрос</th><th>Что установлено</th></tr></thead><tbody>
+  <tr><td>Серверы и данные</td><td>Требований о локализации в GECA и регламентах нет</td></tr>
+  <tr><td>Мониторинг (CEMS)</td><td>s.90: все игровые автоматы подключаются к центральной системе за счёт лицензиата; без подключения — до N$50 000 или 10 лет (s.92). Онлайн-платформы прямо не упомянуты. Тендер на CEMS отменён в ноябре 2026</td></tr>
+  <tr><td>Иностранные букмекеры</td><td>s.82: министр может задать условия операций с букмекером за рубежом (перестраховка ставок); не изданы. Нарушение — до N$10 000 или 2 лет</td></tr>
+  <tr><td>Джекпоты за рубежом</td><td>reg 46(1): нельзя связывать автоматы с автоматами вне Намибии для накопительного джекпота</td></tr>
+  <tr><td>Техоценка платформ</td><td>Объявлена GBN на воркшопе 15.10.2026, критерии не опубликованы</td></tr>
+ </tbody></table></div>
+
+ <h3>Поставщики ПО (B2B) — что это значит для at8om</h3>
+ <blockquote>“gambling machine”, includes a totalizator and mechanical device, electrical device, video, electronic device, electro-mechanical device or other devices, contrivance, machine, device, equipment or software … (s.1)</blockquote>
+ <blockquote>“manufacturer or supplier” means a person who imports, manufactures, sells, leases, makes available, distributes, maintains or repairs gambling machines; (s.1)</blockquote>
+ <p>«Игровая машина» включает программное обеспечение, а лицензия manufacturer/supplier нужна тому, кто «делает доступными» игровые машины. Регламенты относят к ключевым сотрудникам персонал поставщиков, работающий с «interactive gaming systems» (reg 43(i), (j)). Стоимость — N$100 000 за заявку + N$5 000 за выдачу + N$200 000 в год.</p>
+ <div class="flag">⚑ Нужна ли лицензия иностранному поставщику платформы или контента, работающему удалённо, закон прямо не решает. Буквальное прочтение это допускает. Нужно письменное подтверждение GBN или заключение местного юриста.</div>
+
+ <h3>Стоимость</h3>
+ <p>Минимального капитала, депозита или банковской гарантии для букмекера, тотализатора и поставщика нет. Гарантия нужна только для призов на автоматах выше порога (reg 45).</p>
+ <div class="tw"><table><thead><tr><th>Лицензия</th><th>Заявка, N$</th><th>Выдача, N$</th><th>В год, N$</th><th>Срок</th></tr></thead><tbody>
+  <tr><td><b>Букмекер</b></td><td class="n">10 000</td><td class="n">5 000</td><td class="n">20 000</td><td>25 лет</td></tr>
+  <tr><td>Тотализатор</td><td class="n">10 000</td><td class="n">5 000</td><td class="n">20 000</td><td>25 лет</td></tr>
+  <tr><td><b>Производитель / поставщик</b></td><td class="n">100 000</td><td class="n">5 000</td><td class="n">200 000</td><td>1 год*</td></tr>
+  <tr><td>Тестовая лаборатория</td><td class="n">50 000</td><td class="n">5 000</td><td class="n">50 000</td><td>1 год*</td></tr>
+  <tr><td>Казино</td><td class="n">80 000</td><td class="n">5 000</td><td class="n">100 000</td><td>50 лет</td></tr>
+  <tr><td>Гемблинг-хаус</td><td class="n">50 000</td><td class="n">5 000</td><td class="n">50 000</td><td>25 лет</td></tr>
+  <tr><td>Bar / Shebeen gambling</td><td class="n">25 000 / 10 000</td><td class="n">5 000</td><td class="n">30 000 / 7 000</td><td>1 год*</td></tr>
+  <tr><td>Ключевой сотрудник</td><td class="n">100</td><td class="n">—</td><td class="n">500</td><td>1 год*</td></tr>
+  <tr><td>Каждый игровой автомат</td><td class="n">—</td><td class="n">—</td><td class="n">1 000</td><td>—</td></tr>
+ </tbody></table></div>
+ <p class="muted">Annexure 1 к регламентам 2021; сроки — s.56. * «Прочие» лицензии — 1 год, если Совет не установит иной. Продление букмекера: N$10 000 + N$5 000; перенос на другие помещения: N$5 000 + N$5 000. Ежегодный сбор — до конца месяца выдачи лицензии, не возвращается (reg 25).</p>
+ <div class="tw"><table class="stack"><thead><tr><th>Кто платит</th><th>Ставка и база</th><th>Срок</th><th>Норма</th></tr></thead><tbody>
+  <tr><td><b>Букмекер</b></td><td>5% от суммы выигрыша, удерживается из выплаты игроку</td><td>до 21-го числа след. месяца</td><td>s.65; reg 32</td></tr>
+  <tr><td>Тотализатор</td><td>10% валовых месячных поступлений</td><td>до 21-го числа</td><td>s.64; reg 31</td></tr>
+  <tr><td>Казино, гемблинг-хаус, bar, shebeen</td><td>10% чистого дохода (выручка от игры минус выплаченные выигрыши)</td><td>до 21-го числа</td><td>s.62; reg 29</td></tr>
+  <tr><td>Просрочка</td><td>пеня 10% за каждый полный или неполный месяц</td><td>—</td><td>reg 33</td></tr>
+ </tbody></table></div>
+ <div class="flag">⚑ Предложено, но не принято: сбор на CEMS — 5% чистого и 1% валового месячного дохода (консультации 5–14.10.2026). Верховный суд 19.11.2026 подтвердил: 10%-ный сбор с гемблинг-хаусов обязателен с 01.12.2021.</div>
+
+ <h3>Требования</h3>
+ <ul class="tight">
+  <li><b>Отказ в лицензии (s.42–43):</b> младше 18 лет; в реестре лиц с ограничением доступа; не «fit and proper»; судимости, банкротство. Для key employee — ещё сотрудники GBN, судьи, политические должностные лица.</li>
+  <li><b>Гражданство или местный партнёр не требуются</b> (гражданство — только для членов Совета, s.8). Совет учитывает социально-экономический эффект (s.49), конкуренцию (s.50) и меры против отмывания денег (s.51).</li>
+  <li><b>Документы букмекера (reg 5):</b> форма 5 в 9 экземплярах; описание и план помещения с игровой зоной; заверенные лицензии ключевых сотрудников; налоговый сертификат; доверенность; письменные пояснения.</li>
+  <li><b>Ключевые сотрудники (reg 43):</b> директора, кассиры, одсмейкеры и лайн-сеттеры, персонал race book и sports pool, сотрудники поставщиков интерактивных систем.</li>
+  <li><b>Правила:</b> возраст 18+ с проверкой (s.74); до 10 автоматов по лицензии букмекера (reg 42(2)(b)); приз на автомате или группе связанных автоматов — не более N$70 000 (reg 47(3)); министр может ограничить число лицензий (s.41).</li>
+  <li><b>Реклама (s.79, reg 48):</b> запрещена ложная реклама и реклама для несовершеннолетних; обязательны предупреждение о зависимости и пометка 18+, в том числе в SMS и на сайтах.</li>
+ </ul>
+ <div class="tw"><table class="stack"><thead><tr><th>Нарушение</th><th>Санкция</th><th>Норма</th></tr></thead><tbody>
+  <tr><td><b>Азартная деятельность без лицензии</b></td><td>до N$50 000 или до 10 лет</td><td>s.70(2)</td></tr>
+  <tr><td>Операции с игровыми машинами без лицензии</td><td>до N$100 000 или до 10 лет</td><td>s.71(3)</td></tr>
+  <tr><td>Нелицензированные помещения</td><td>до N$50 000 или до 10 лет</td><td>s.72(3)</td></tr>
+  <tr><td>Допуск несовершеннолетних</td><td>до N$10 000 или до 2 лет</td><td>s.74</td></tr>
+  <tr><td>Ложные сведения</td><td>до N$10 000 или до 2 лет</td><td>s.98</td></tr>
+  <tr><td>Нарушение регламентов</td><td>до N$20 000 или до 4 лет</td><td>s.108(2)</td></tr>
+ </tbody></table></div>
+
+ <h3>Порядок получения</h3>
+ <ol class="steps">
+  <li>Лицензии key employee на директоров и ключевой персонал (N$100 за заявку).</li>
+  <li>Сертификат налоговой благонадёжности в NamRA.</li>
+  <li>Заявление CEO GBN по форме 5 в 9 экземплярах с документами и сбором (s.45, reg 5).</li>
+  <li>Публикация уведомления в Government Gazette и региональной газете (s.45(2)).</li>
+  <li>21 день на возражения; заявитель отвечает в течение 14 дней (s.47).</li>
+  <li>Проверка благонадёжности, техкомпетентности и финансов; инспекция помещений (s.45–46, reg 19).</li>
+  <li>Заседание Совета; заявитель и возражающие вправе выступить (s.48).</li>
+  <li>Решение — в течение 90 дней с получения заявки (s.52).</li>
+  <li>Оплата выдачи и первого ежегодного сбора в течение 30 дней, выдача лицензии (s.53).</li>
+ </ol>
+
+ <h3>Короткие ответы</h3>
+ <div class="tw"><table class="qa stack"><thead><tr><th>Вопрос</th><th>Ответ</th></tr></thead><tbody>
+  <tr><td>Сколько стоит лицензия букмекера?</td><td>N$10 000 + N$5 000 при получении, затем N$20 000 в год; срок 25 лет</td></tr>
+  <tr><td>Есть ли отдельная ставка для онлайна?</td><td>Нет, онлайн-ставки облагаются так же, как наземные</td></tr>
+  <tr><td>Нужен ли минимальный капитал?</td><td>Нет</td></tr>
+  <tr><td>Нужно ли держать серверы в Намибии?</td><td>Прямого требования нет</td></tr>
+  <tr><td>Сколько рассматривается заявка?</td><td>До 90 дней по закону, плюс 21 день на возражения</td></tr>
+  <tr><td>Ожидаются ли изменения?</td><td>Обсуждаются: электронная лотерейная лицензия для цифровых платформ, сбор на CEMS. Не опубликованы</td></tr>
+ </tbody></table></div>
+</section>
+
+<!-- ============ РЫНОК И АУДИТОРИЯ ============ -->
+<section data-sec="market" data-title="Рынок и аудитория" hidden>
+ <h2>Рынок и аудитория: молодой, мобильный, с безработицей молодёжи 44%</h2>
+ <p class="lede">Ставки воспринимаются как подработка: основная аудитория — мужчины 25–34 лет, почти все с Android, деньги — через кошельки банков и мобильных операторов.</p>
+ <div class="figs">
+  <div><b>64,9%</b><span>пользуются интернетом (2,06 млн)</span></div>
+  <div><b>93,2%</b><span>мобильных подключений к населению</span></div>
+  <div><b>44,4%</b><span>безработица молодёжи 15–34</span></div>
+  <div><b>74,3%</b><span>мужчин среди игроков (реклам. панель)</span></div>
+  <div><b>1 500+</b><span>точек приёма ставок</span></div>
+ </div>
+ <div class="ctl" id="audf"></div>
+ <div class="tw"><table class="stack" id="audt"><thead><tr><th>Блок</th><th>Показатель</th><th>Значение</th><th>Дата</th><th>Источник</th></tr></thead><tbody></tbody></table></div>
+ <div class="flag">⚑ Цифры объёма рынка расходятся: SiGMA со ссылкой на The Brief даёт ~US$52,5 млн выручки за 2025 год, Statista через Focus GN — N$948 млн. Доход самого GBN за 2025 год — N$49,5 млн. Цифры участия молодёжи (19% и 47%) взяты из неназванного исследования.</div>
+ <p class="muted">Валюта — намибийский доллар (NAD), 1:1 к южноафриканскому рэнду. Мобильные операторы — MTC и TN Mobile.</p>
+</section>
+
+<!-- ============ КОНКУРЕНТЫ ============ -->
+<section data-sec="competitors" data-title="Конкуренты" hidden>
+ <h2>Конкуренты: 40 брендов, белый сектор — местные розничные сети</h2>
+ <p class="lede"><b>Белый</b> — местная компания открыто работает по GECA (публичного реестра GBN нет, номера лицензий не проверены). <b>Серый</b> — иностранная лицензия или онлайн-казино без местного режима. <b>Чёрный</b> — нет лицензии нигде или мошенничество.</p>
+ <div class="tw" style="max-width:760px"><table id="matrix"><thead><tr><th>Категория</th><th>Белый</th><th>Белый, казино серое</th><th>Серый</th><th>Чёрный</th><th>Не ясно</th><th>Всего</th></tr></thead><tbody></tbody></table></div>
+ <div class="ctl">
+  <input id="cq" type="search" placeholder="Поиск по бренду, платформе, сайту" aria-label="Поиск конкурентов">
+  <span id="cchips"></span>
+ </div>
+ <p class="muted" id="ccount"></p>
+ <div class="tw"><table class="stack" id="ctab"><thead><tr><th>Бренд</th><th>Категория</th><th>Статус</th><th>Канал</th><th>Поиск</th><th>Масштаб и соцсети</th><th>Продукты</th><th>Платформа</th><th>Факты</th><th>Сайт</th></tr></thead><tbody></tbody></table></div>
+ <h3>B2B-провайдеры на рынке</h3>
+ <div class="tw"><table class="stack"><thead><tr><th>Провайдер</th><th>Роль</th><th>Клиент в Намибии</th><th>Комментарий</th></tr></thead><tbody id="b2b"></tbody></table></div>
+</section>
+
+<!-- ============ ТРАФИК ============ -->
+<section data-sec="traffic" data-title="Трафик и спрос" hidden>
+ <h2>Трафик: поисковый спрос забирают местные бренды, Castlebet в 3,8 раза впереди JSB</h2>
+ <p class="lede">Semrush и Similarweb Намибию не покрывают (у Similarweb есть только jsbsports.bet — 40,1 тыс. визитов за октябрь 2026, с нереалистичной географией). Рабочий источник — Google Trends: относительный спрос, динамика, регионы.</p>
+ <div class="grid2">
+  <div>
+   <h3 style="margin-top:0">Индекс поиска, 30.11.2025–29.11.2026, JSB = 100</h3>
+   <div class="bars" id="trbars"></div>
+   <p class="muted">Ниже порога (~0): 1xBet, Hollywoodbets, Supabets, Ubetting, Kamabet, BetSports.</p>
+  </div>
+  <div>
+   <h3 style="margin-top:0">Динамика за 12 месяцев</h3>
+   <div class="bars" id="dynbars"></div>
+   <h3>Запросы рядом с «betting»</h3>
+   <div class="bars" id="relbars"></div>
+  </div>
+ </div>
+ <h3>Сезонность «betting» (индекс)</h3>
+ <div class="bars" id="seas" style="max-width:640px"></div>
+ <p class="muted">Названы только пиковые и минимальные периоды; август–сентябрь — 84–87.</p>
+ <div class="kv">
+  <div><b>Казино-запросы</b>«casino» подскочил до 10 в неделю 24.05.2026 — запуск Sunbet. Растут spin city casino, castlebet casino games, slot games.</div>
+  <div><b>Aviator</b>Растут «aviator predictor v4.0», «aviator betway», «play aviator». Aviator есть почти у всех операторов.</div>
+  <div><b>Регионы «betting»</b>Zambezi 100, ǁKaras 80, Omusati 76, Hardap 75, Otjozondjupa 62. JSB ищут в Khomas, Erongo, Hardap; PstBet — на севере.</div>
+  <div><b>Приложения</b>В Google Play в Намибии нет приложений местных букмекеров на реальные деньги — только APK и PWA.</div>
+  <div><b>Каналы</b>Google Ads закрыт. Остаются SEO, Facebook (829 тыс.) и Instagram (523 тыс.), спонсорство, розница, SMS и WhatsApp.</div>
+  <div><b>Партнёрки</b>AffGate: трафик из Намибии принимают Bona Fides, PoshFriends, Boomerang Partners, Biamo, GSpin, Azure.</div>
+ </div>
+ <h3>Домены</h3>
+ <p class="muted" style="font-size:15px">JSB — jsbsports.bet · PstBet — pstbet.na, pstbet.com, m.pstmobile.com.na · Castlebet — castlebet.com.na · Supreme — supreme-bet.com · Classic — classicsbet.com · BetSport — betsportnamibia.com · Allbet — allbet.com.na, lucky6.com.na · Premier Bet — premierbet.com/na · Sunbet — sunbet.com.na · Spin City — spincity.co.na · Oudrew-Man — oudrewmanbet.com · Tipxbet — tipxbet.com · Luckybet — luckybet.com.na · Nambetwin — nambetwin.com · Kamabet — na.kamabet.com</p>
+</section>
+
+<!-- ============ ИГРОКИ ============ -->
+<section data-sec="players" data-title="Игроки и платежи" hidden>
+ <h2>Игроки: футбол, аккумуляторы с маленькой ставкой и Aviator с телефона</h2>
+ <div class="kv">
+  <div><b>Канал</b>Mobile-first. Розничные точки остаются массовыми, особенно в Katutura (Windhoek) и на севере.</div>
+  <div><b>Виды спорта</b>Футбол: EPL, Лига чемпионов, AFCON, отбор ЧМ, Brave Warriors. Регби, тотализатор южноафриканских скачек.</div>
+  <div><b>Форматы</b>Аккумуляторы «N$16 → N$7 млн», джекпоты и пулы, Aviator, бинго-автоматы, виртуальный спорт.</div>
+  <div><b>Кто играет</b>В основном молодые мужчины. Растёт доля женщин — чаще бинго-автоматы. Ставки как «side hustle».</div>
+  <div><b>Цикл</b>Спад в середине месяца, пики — выходные с топ-матчами и праздники; привязка к зарплате.</div>
+  <div><b>Давление</b>Зависимость обсуждают в парламенте, звучат призывы ограничить число шопов. Ждать ужесточения рекламы и ответственной игры.</div>
+ </div>
+ <h3>Платёжные методы</h3>
+ <div class="tw"><table class="stack"><thead><tr><th>Метод</th><th>Что важно</th></tr></thead><tbody>
+  <tr><td><b>FNB eWallet</b></td><td>1+ млн кошельков, ~73% активных, лимит N$5 000 в день</td></tr>
+  <tr><td>Bank Windhoek EasyWallet</td><td>Кошелёк банка, депозит и вывод</td></tr>
+  <tr><td>PayToday</td><td>Используют Premier Bet и другие</td></tr>
+  <tr><td>MTC Maris / MobiPay</td><td>Мобильные деньги оператора MTC</td></tr>
+  <tr><td>Ваучеры Kazang, EasyPay, Airtime City</td><td>Только депозит</td></tr>
+  <tr><td>Банковский EFT</td><td>Базовый канал вывода</td></tr>
+ </tbody></table></div>
+</section>
+
+
+<!-- ============ ХРОНОЛОГИЯ ============ -->
+<section data-sec="timeline" data-title="Хронология" hidden>
+ <h2>Хронология: 2026 год изменил правила игры за три месяца</h2>
+ <dl class="tl">
+  <dt>01.12.2021</dt><dd>Вступили в силу GECA 2018, поправки Act 5 of 2020 и регламенты GN 254/2021</dd>
+  <dt>Март 2026</dt><dd>NamRA и GBN подписали соглашение об обмене данными; проверки операторов и выигрышей</dd>
+  <dt>Март–апр.</dt><dd>Первичные консультации по поправкам к регламентам</dd>
+  <dt>Май</dt><dd>Запуск Sunbet на платформе Bede</dd>
+  <dt>03.06</dt><dd>Анонс Chopwin (Choplife Gaming)</dd>
+  <dt>21.09</dt><dd>GBN анонсирует воркшоп для заявителей на лицензии букмекера и тотализатора</dd>
+  <dt>5–14.10</dt><dd>Шесть региональных консультаций: электронная лотерейная лицензия, сборы на CEMS</dd>
+  <dt>15.10</dt><dd>Воркшоп GBN в NIPAM: проверка заявок и техоценка платформ</dd>
+  <dt>17.11</dt><dd>Public Notice 005/2026 (логотип GBN), 006/2026 (ввоз автоматов), 007/2026 (заморозка заявок)</dd>
+  <dt>~19.11</dt><dd>Отменены тендеры на CEMS и систему лицензирования</dd>
+  <dt>19.11</dt><dd>Верховный суд: 10%-ный сбор с гемблинг-хаусов обязателен с 2021 года</dd>
+  <dt>30.11</dt><dd>Прекращён приём заявок на лицензии букмекера и тотализатора</dd>
+ </dl>
+</section>
+
+<!-- ============ ИСТОЧНИКИ ============ -->
+<section data-sec="sources" data-title="Источники" hidden>
+ <h2>Источники</h2>
+ <h3>Законодательство и регулятор</h3>
+ <ul class="src">
+  <li><a href="https://namiblii.org/akn/na/act/2018/13/eng@2021-12-01">GECA 2018, редакция с 01.12.2021 — NamibLII</a></li>
+  <li><a href="https://commons.laws.africa/akn/na/act/2020/5/media/publication/na-act-2020-5-publication-document.pdf">Amendment Act 5 of 2020</a></li>
+  <li><a href="https://www.lac.org.na/laws/2021/7693.pdf">Government Gazette 7693 — GN 253 и 254/2021</a></li>
+  <li><a href="https://www.lac.org.na/laws/2021/7694.pdf">Government Gazette 7694 — Lotteries Regulations</a></li>
+  <li><a href="https://namiblii.org/akn/na/act/2017/13/eng@2017-12-29">Lotteries Act 2017</a></li>
+  <li><a href="https://laws.parliament.na/Bill-register">Реестр законопроектов парламента</a></li>
+  <li><a href="https://www.gbn.com.na">Gambling Board of Namibia</a></li>
+ </ul>
+ <h3>Новости и рынок</h3>
+ <ul class="src">
+  <li><a href="https://igamingbusiness.com/?p=490623">iGB — заморозка заявок</a> · <a href="https://news.worldcasinodirectory.com//namibia-pauses-new-bookmaker-licence-applications-125166">WCD — Public Notice 007/2026</a></li>
+  <li><a href="https://igamingbusiness.com/africa/namibia/">iGB — Верховный суд, отмена тендеров</a> · <a href="https://igamingbusiness.com/legal-compliance/namibia-gambling-reforms-regulator-staffing/">iGB — реформа и кадры</a></li>
+  <li><a href="https://focusgn.com/africa/namibia-bookmaker-licensing-workshop">Focus GN — воркшоп 15.10</a> · <a href="https://focusgn.com/africa/gambling-generates-n948m-for-namibia-in-2025">Focus GN — N$948 млн</a></li>
+  <li><a href="https://thebrief.com.na/2026/04/gaming-sector-generates-n49-5m-as-government-backs-digital-overhaul/">The Brief — доход GBN N$49,5 млн</a></li>
+  <li><a href="https://www.yogonet.com/international/news/2026/05/29/122078-bede-gaming-powers-sunbet-39s-online-gaming-entry-into-namibia">Yogonet — Sunbet и Bede</a> · <a href="https://sigma.world/news/betway-plans-to-enter-namibia-in-q4-2026/">SiGMA — Betway</a></li>
+  <li><a href="https://focusgn.com/africa/namibias-ubetting-thrives-as-entrepreneur-vaino-nghipondoka-leads-expansion-to-80-shops-nationwide">Focus GN — Ubetting</a> · <a href="https://www.gamingintelligence.com/?p=96009">Gaming Intelligence — Allbet и BtoBet</a> · <a href="https://igamingbusiness.com/?p=43063">iGB — NSoft и Oudrew-Man</a></li>
+  <li><a href="https://www.namibian.com.na/the-dark-side-of-sport-betting/">The Namibian — PstBet, JSB, точки ставок</a> · <a href="https://www.we.com.na/focus-special/bet-lose-repeat2025-06-13">Namibian Sun — привычки игроков</a></li>
+  <li><a href="https://datareportal.com/reports/digital-2027-namibia">DataReportal — Digital 2027 Namibia</a> · <a href="https://gs.statcounter.com/os-market-share/mobile/namibia">StatCounter — мобильные ОС</a> · <a href="https://www.start.io/audience/sports-gamblers-in-namibia">Start.io — аудитория ставок</a></li>
+  <li><a href="https://trends.google.com/trends/explore?date=today%2012-m&geo=NA&q=betting">Google Trends — Намибия</a> · <a href="https://support.google.com/adspolicy/answer/16988730">Google Ads policy</a> · <a href="https://affgate.com/country/namibiya/">AffGate — Намибия</a></li>
+ </ul>
+ <h3>Рабочие файлы проекта</h3>
+ <ul class="src">
+  <li><a href="https://claude.ai/artifact/BRQq5eWUHrZ16sisV3CH7G">Первичное исследование рынка (документ)</a></li>
+  <li><a href="https://claude.ai/artifact/CeM1WqSH6WpWADyJgbr7xB">Трафик и поисковый спрос (документ с графиками)</a></li>
+  <li><a href="https://claude.ai/artifact/M8XnUgEntAnxjH8ajHR4sy">Конкуренты по категориям (таблица)</a></li>
+  <li><a href="https://sergey-mirzoyan.github.io/igaming-map/africa/namibia-gambling-law.docx">Игорное законодательство Намибии — Word-отчёт</a></li>
+ </ul>
+</section>
+
+</div>
+</main>
+<footer>Проект «Африка» · at8om BD · статус лицензий конкурентов не сверен с реестром GBN (публичного реестра нет)</footer>
+
+<script>
+{
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const barRows=(el,data,max,hi)=>{el.innerHTML=data.map(([n,v,lab])=>`<div class="bar${hi&&hi(n,v)?' hi':''}"><span>${esc(n)}</span><i style="width:${Math.max(1,Math.abs(v)/max*100)}%"></i><em>${esc(lab??v)}</em></div>`).join('')};
+
+/* ---- traffic data ---- */
+const idx=[["Castlebet",379],["JSB",100],["Supreme",46,"~46"],["PstBet",32],["Spin City",16],["Premier Bet",10],["Betway",4],["Allbet",3],["Sunbet",1,"~1"]];
+barRows(document.getElementById('sumbars'),idx,379,n=>n==="Castlebet"||n==="JSB");
+barRows(document.getElementById('trbars'),idx,379,n=>n==="Castlebet"||n==="JSB");
+barRows(document.getElementById('dynbars'),[["Castlebet",55,"+55%"],["JSB",23,"+23%"],["PstBet",-25,"−25%"],["Supreme",-65,"−65%"]],65,(n,v)=>v>0);
+barRows(document.getElementById('relbars'),[["jsb betting",100],["supreme betting",64],["castle betting",54],["classic betting",51],["sport betting",45]],100,n=>n==="jsb betting");
+barRows(document.getElementById('seas'),[["Декабрь",100],["Март",99],["Сентябрь",87,"84–87"],["Ноябрь",87],["Июль",52]],100,n=>n==="Июль");
+
+/* ---- audience ---- */
+const aud=[
+["Население","Население","3,17 млн","окт. 2026","DataReportal","https://datareportal.com/reports/digital-2027-namibia"],
+["Население","Медианный возраст","21,5 года","2026","DataReportal","https://datareportal.com/reports/digital-2027-namibia"],
+["Население","Городское население","44,3%","2026","DataReportal","https://datareportal.com/reports/digital-2027-namibia"],
+["Население","Трудоспособное население (15+)","1,8 млн","2023","NSA через New Era","https://neweralive.na/?p=316213"],
+["Население","Безработица, общая","36,9%","2023","NSA, Labour Force 2023","https://www.nbcnews.na/node/109297"],
+["Население","Безработица молодёжи (15–34)","44,4%","2023","NSA через New Era","https://neweralive.na/?p=316213"],
+["Население","Молодёжь: безработные + потенциальная рабочая сила","61,4%","2023","NSA через New Era","https://neweralive.na/?p=316213"],
+["Население","Регионы с самой высокой безработицей","Kavango East и West — выше 52%; Ohangwena — 47,2%; Omusati — 41,5%","2023","The Namibian","https://namibian.com.na/namibias-2023-labour-force-survey-highlights-unemployment-challenges-and-income-disparities"],
+["Интернет","Пользователи интернета","2,06 млн (64,9%), +1,9% за год","окт. 2026","DataReportal","https://datareportal.com/reports/digital-2027-namibia"],
+["Интернет","Мобильные подключения","2,95 млн (93,2%), 95,2% — 3G/4G/5G","окт. 2026","DataReportal","https://datareportal.com/reports/digital-2027-namibia"],
+["Интернет","Доля смартфонов","более 70%","2025","Focus GN (Statista)","https://focusgn.com/africa/gambling-generates-n948m-for-namibia-in-2025"],
+["Интернет","Мобильные ОС","Android — 81,5%, iOS — 18,5%","сент. 2026","StatCounter","https://gs.statcounter.com/os-market-share/mobile/namibia"],
+["Соцсети","Facebook, рекламный охват","829 тыс.; женщины 50,1%, мужчины 48,1%","конец 2026","DataReportal","https://datareportal.com/reports/digital-2027-namibia"],
+["Соцсети","Instagram, рекламный охват","523 тыс.; 28,3% взрослых","конец 2026","DataReportal","https://datareportal.com/reports/digital-2027-namibia"],
+["Соцсети","LinkedIn","590 тыс. зарегистрированных","конец 2026","DataReportal","https://datareportal.com/reports/digital-2027-namibia"],
+["Игроки","Активные игроки на рынке","450 000+","2025","Focus GN (Statista)","https://focusgn.com/africa/gambling-generates-n948m-for-namibia-in-2025"],
+["Игроки","Участие в азартных играх, 15–24 / 25–34 года","19% / 47% (исследование не названо)","н/д","Observer","https://www.observer24.com.na/women-youth-grapple-with-online-gambling/"],
+["Игроки","Возраст аудитории ставок","18–24 — 33,8%; 25–34 — 62,9%; 35–44 — 1,9%; 45+ — 1,4%","2026","Start.io, ~15 тыс. устройств","https://www.start.io/audience/sports-gamblers-in-namibia"],
+["Игроки","Пол аудитории ставок","мужчины 74,3%, женщины 25,7%","2026","Start.io","https://www.start.io/audience/sports-gamblers-in-namibia"],
+["Игроки","Профиль активного игрока","мужчина до 35 лет, холостой","н/д","The Namibian (оценка BtoBet)","https://www.namibian.com.na/the-dark-side-of-sport-betting/"],
+["Игроки","Предпочтения по полу","мужчины — футбол, пулы, джекпоты; женщины — бинго-автоматы","2025","Namibian Sun","https://www.we.com.na/focus-special/bet-lose-repeat2025-06-13"],
+["Игроки","Крупнейшая известная онлайн-база","PstBet — ~150 тыс. активных онлайн-игроков","н/д","The Namibian","https://www.namibian.com.na/the-dark-side-of-sport-betting/"],
+["Регионы","Интерес к «betting», топ-5","Zambezi 100, ǁKaras 80, Omusati 76, Hardap 75, Otjozondjupa 62","12 мес. до 29.11.2026","Google Trends","https://trends.google.com/trends/explore?date=today%2012-m&geo=NA&q=betting"],
+["Регионы","Где ищут JSB / PstBet","JSB — Khomas, Erongo, Hardap; PstBet — Ohangwena, Oshikoto, Omusati, Oshana","12 мес. до 29.11.2026","Google Trends",""],
+["Рынок","Выручка гемблинга","N$948 млн; наземные казино ~N$373,8 млн; онлайн N$26,7 млн","2025","Focus GN (Statista)","https://focusgn.com/africa/gambling-generates-n948m-for-namibia-in-2025"],
+["Рынок","Прогноз роста онлайна","7,68% в год до 2030","2026","Focus GN (Statista)","https://focusgn.com/africa/gambling-generates-n948m-for-namibia-in-2025"],
+["Рынок","Автоматы, заведения, операторы","2 845 автоматов, 254 заведения, ~260 операторов","2025","Focus GN","https://focusgn.com/africa/gambling-generates-n948m-for-namibia-in-2025"],
+["Рынок","Лицензий выдано GBN с момента создания","134","2026","The Brief","https://thebrief.com.na/2026/04/gaming-sector-generates-n49-5m-as-government-backs-digital-overhaul/"],
+["Рынок","Gambling House Association","~71 лицензия, ~579 автоматов; нелегальных, по оценке ассоциации, ~в 10 раз больше","2026","iGB","https://igamingbusiness.com/africa/namibia/"],
+["Платежи","FNB eWallet","1+ млн кошельков, ~73% активных; лимит N$5 000 в день","н/д","FNB","https://www.fnbnamibia.com.na/eWallet/"]];
+const audT=document.querySelector('#audt tbody'),audF=document.getElementById('audf');
+const blocks=["Все",...new Set(aud.map(r=>r[0]))];let audSel="Все";
+const drawAud=()=>{audT.innerHTML=aud.filter(r=>audSel==="Все"||r[0]===audSel).map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td><b>${esc(r[2])}</b></td><td class="nw">${esc(r[3])}</td><td>${r[5]?`<a href="${esc(r[5])}">${esc(r[4])}</a>`:esc(r[4])}</td></tr>`).join('');
+ audF.innerHTML=blocks.map(b=>`<button class="chip" aria-pressed="${b===audSel}" data-b="${esc(b)}">${esc(b)}</button>`).join('')};
+audF.addEventListener('click',e=>{const b=e.target.closest('[data-b]');if(b){audSel=b.dataset.b;drawAud()}});
+drawAud();
+
+/* ---- competitors ---- */
+const C=[
+["Castlebet","Местный букмекер","Белый, казино серое","Онлайн (мобильный)","379","+55%","Instagram 4 800; TikTok 32,8 тыс. лайков","Спорт, live, казино, live-казино, Aviator, Lucky Numbers, джекпоты","Betradar (фид)","Выигрыш N$1,2 млн со ставки N$1. Спонсор NHRA (N$300 тыс.)","castlebet.com.na"],
+["JSB Sports Betting","Местный букмекер","Белый, казино серое","Розница + онлайн","100","+23%","20+ шопов; Instagram 11 700","Спорт, live, виртуалы, онлайн-казино, джекпоты","","С 1989 года. Выплаты более N$5,4 млн за уик-энд. Спонсор Brave Warriors, NRRS, Futsal Namibia","jsbsports.bet"],
+["PstBet (Premier Sports Trading)","Местный букмекер","Белый","Розница + онлайн","32","−25%","~150 тыс. онлайн-игроков, 350 операторов шопов; Instagram 36 200; TikTok 5,9 тыс.","Спорт, в т. ч. NPFL","","Оборот ~N$4 млн/мес. Спонсор NFA Cup, Governor's Cup","pstbet.na, pstbet.com"],
+["Supreme Betting","Местный букмекер","Белый","Розница + онлайн","46","−66%","Instagram 480","Спорт, бинго","","Был сбой с начислением выигрышей","supreme-bet.com"],
+["Classic Sports Betting","Местный букмекер","Белый","Розница + онлайн","","","Instagram 3 900","Спорт, программа лояльности","","«classic betting» — 51% от «jsb betting». Аннулировал выигрыши на N$51 200 из-за сбоя","classicsbet.com"],
+["Ubetting (Profile Investment Group)","Местный букмекер","Белый","Розница, онлайн подключается","~0","","80+ шопов, 500+ автоматов","Спорт, игровые автоматы","Онлайн-провайдер не назван","Раскатка сети выполнена на 35–40%. Приоритетный лид",""],
+["BetSport Namibia","Местный букмекер","Белый, казино серое","Розница + онлайн","~0","","Instagram 810","Спорт, live, казино, виртуалы","","Пополнение 24/7 через мобильные платежи. Новые шопы (Oshikango)","betsportnamibia.com"],
+["Allbet (+ Lucky6)","Местный букмекер","Белый","Розница + онлайн","3","","","Спорт (45+ видов), live-трансляции","BtoBet Neuron: розница с 2019, онлайн с 2020","Платформа могла устареть","allbet.com.na, lucky6.com.na"],
+["Oudrew-Man Betting","Местный букмекер","Белый","Розница + онлайн","","","","Спорт","NSoft Seven (с 2021)","Лид на контент и казино-агрегацию","oudrewmanbet.com"],
+["Premier Bet («Premier Bet Namibian Totes»)","Региональный оператор","Не ясно","Розница + онлайн","10","","","Спорт, Aviator, казино","","Офис: 104 Werner List St, Windhoek. Номер лицензии на сайте не указан","premierbet.com/na"],
+["Tipxbet","Местный букмекер","Не ясно","Онлайн (мобильный сайт)","","","","Спорт (10+ видов)","","Обзорщики пишут «locally licensed». Комиссия 1% за вывод","tipxbet.com"],
+["Nambetwin","Местный букмекер","Не ясно","Розница + онлайн","","","","Спорт","","","nambetwin.com"],
+["Luckybet","Местный букмекер","Не ясно","Онлайн","","","","Спорт","","","luckybet.com.na"],
+["Lucky12","Местный букмекер","Не ясно","Онлайн","","","","Numbers-игры","","",""],
+["Easybetnam","Местный букмекер","Не ясно","Онлайн","","","","Спорт, казино","","",""],
+["BetZilla / Betify (Okahandja)","Местный букмекер","Не ясно","Розница + онлайн","","","","Ставки с низкими лимитами, Aviator","","Жалобы на невыплату выигрыша в Aviator",""],
+["Sunbet (Sun International)","Региональный оператор","Белый, казино серое","Онлайн, с мая 2026","~1","","","Спорт, слоты, live-казино","Bede Gaming; Kambi, Evolution, Habanero, Pariplay; CRM Xtremepush","Третий рынок после ЮАР и Ботсваны","sunbet.com.na"],
+["Betway (Super Group)","Региональный оператор","Не ясно","Онлайн, запуск планировался в IV кв. 2026","4","","","Спорт, казино","Собственная","Ищут в основном betway.co.za и Ботсвану",""],
+["Chopwin (Choplife Gaming)","Региональный оператор","Не ясно","Онлайн, запуск ожидается","","","","Онлайн-казино, crash, слоты, виртуалы, джекпоты","","Анонс 03.06.2026, у Choplife статус «pending»",""],
+["Hollywoodbets","Региональный оператор","Серый","Онлайн, без местного присутствия","~0","","","Спорт, скачки, Lucky Numbers, казино","Собственная","Розница только в ЮАР и Мозамбике",""],
+["Supabets, Sportingbet, YesPlay","Региональный оператор","Серый","Онлайн","","","","Спорт, казино","","Южноафриканские бренды в обзорах для Намибии",""],
+["1xBet","Офшор","Серый","Онлайн","~0","","","Спорт (50+), live, виртуалы, казино","","Местной лицензии нет",""],
+["Melbet","Офшор","Серый","Онлайн","","","","Спорт, киберспорт, казино","","",""],
+["Betwinner","Офшор","Серый","Онлайн","","","","Спорт, киберспорт, казино","","",""],
+["Megapari","Офшор","Серый","Онлайн","","","","Спорт (40+), live","","Местных платёжных методов мало",""],
+["Paripesa","Офшор","Серый","Онлайн","","","","Спорт (50+)","","Счета в NAD",""],
+["Bet365","Офшор","Серый","Онлайн","","","","Спорт, казино","","",""],
+["Stake","Офшор","Серый","Онлайн","","","","Спорт, казино, крипто","","",""],
+["1win, 22bet, Mostbet, Afropari, WinWin, Fansport, Spinbetter, Parimatch, 20bet, Planbet","Офшор","Серый","Онлайн","","","","Спорт, казино","","Встречаются в обзорах для Намибии. Planbet: минимум N$188",""],
+["Spin City","Неясные и клоны","Чёрный","Онлайн (PWA, несколько доменов)","16","новый (0 → 6)","","Спорт, казино, Aviator, crash","","Самый быстрорастущий запрос. Крипто и EcoCash, признаков лицензии нет","spincity.co.na, spincitynamibia.com"],
+["Kamabet","Неясные и клоны","Не ясно","Онлайн","~0","","","","","Найден только домен","na.kamabet.com"],
+["Forzza, Talismania, Tikicasino, Beteum","Неясные и клоны","Не ясно","Онлайн","","","","Спорт, казино","","Встречаются в обзорах, лицензии не проверены",""],
+["Выдающие себя за лицензиатов GBN","Неясные и клоны","Чёрный","Онлайн","","","","","","GBN Public Notice 005/2026: незаконное использование названия и логотипа",""],
+["Desert Jewel Casino (Windhoek Country Club, Legacy Hotels)","Наземное казино","Белый","Наземное","","","~160–200 автоматов, 7–8 столов","Слоты, столы","","",""],
+["Avani Windhoek Hotel & Casino (бывш. Kalahari Sands)","Наземное казино","Белый","Наземное","","","~129 автоматов, 7 столов","Слоты, столы","","",""],
+["Mermaid Casino (Swakopmund Hotel)","Наземное казино","Белый","Наземное","","","~200–235 автоматов, 10–12 столов","Слоты, столы","","",""],
+["Гемблинг-хаусы (Gambling House Association)","Гемблинг-хаусы и автоматы","Белый","Наземное","","","~71 лицензия, ~579 автоматов","Игровые автоматы","","10%-ный сбор подтвердил Верховный суд 19.11.2026",""],
+["Нелегальные гемблинг-хаусы и автоматы","Гемблинг-хаусы и автоматы","Чёрный","Наземное","","","~в 10 раз больше легальных автоматов","Игровые автоматы","","Оценка Gambling House Association",""],
+["Государственная лотерея","Лотерея","Белый","Не запущена","","","","Лотерея","Оператор ещё не выбран","Lotteries Board ждёт запуска через 12–24 месяца",""],
+["Фейковые «государственные лотереи»","Лотерея","Чёрный","Онлайн, соцсети","","","","Конкурсы, лотереи","","Lotteries Board предупредил о мошеннических сайтах (октябрь 2026)",""]];
+const ST=["Белый","Белый, казино серое","Серый","Чёрный","Не ясно"];
+const PC={"Белый":"p-ok","Белый, казино серое":"p-mix","Серый":"p-grey","Чёрный":"p-ban","Не ясно":"p-unk"};
+const CATS=[...new Set(C.map(r=>r[1]))];
+document.querySelector('#matrix tbody').innerHTML=CATS.map(c=>{const row=ST.map(s=>C.filter(r=>r[1]===c&&r[2]===s).length);return `<tr><td>${esc(c)}</td>${row.map(v=>`<td class="n">${v||'·'}</td>`).join('')}<td class="n"><b>${row.reduce((a,b)=>a+b,0)}</b></td></tr>`}).join('')+`<tr><td><b>Итого</b></td>${ST.map(s=>`<td class="n"><b>${C.filter(r=>r[2]===s).length}</b></td>`).join('')}<td class="n"><b>${C.length}</b></td></tr>`;
+let cSt=null,cCat=null;const cq=document.getElementById('cq'),cch=document.getElementById('cchips'),ctb=document.querySelector('#ctab tbody'),cc=document.getElementById('ccount');
+const drawC=()=>{const q=cq.value.trim().toLowerCase();
+ const rows=C.filter(r=>(!cSt||r[2]===cSt)&&(!cCat||r[1]===cCat)&&(!q||r.join(' ').toLowerCase().includes(q)));
+ cc.textContent=`Показано ${rows.length} из ${C.length}`;
+ ctb.innerHTML=rows.map(r=>`<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td><td><span class="pill ${PC[r[2]]}">${esc(r[2])}</span></td><td>${esc(r[3])}</td><td class="n">${esc(r[4])}${r[5]?`<br><span class="muted">${esc(r[5])}</span>`:''}</td><td>${esc(r[6])}</td><td>${esc(r[7])}</td><td>${esc(r[8])}</td><td>${esc(r[9])}</td><td>${esc(r[10])}</td></tr>`).join('');
+ cch.innerHTML=[...ST.map(s=>`<button class="chip" data-s="${esc(s)}" aria-pressed="${cSt===s}">${esc(s)}</button>`),...CATS.map(c=>`<button class="chip" data-c="${esc(c)}" aria-pressed="${cCat===c}">${esc(c)}</button>`)].join(' ')};
+cch.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.s!==undefined)cSt=cSt===b.dataset.s?null:b.dataset.s;else cCat=cCat===b.dataset.c?null:b.dataset.c;drawC()});
+cq.addEventListener('input',drawC);drawC();
+const B2B=[["Bede Gaming (Merkur Group)","Платформа iGaming","Sunbet","Запуск в мае 2026; также Sunbet в ЮАР и Ботсване"],["BtoBet (Neuron)","Платформа ставок, розница + онлайн","Allbet","Розница с 2019, онлайн с 2020"],["NSoft (Seven)","Платформа ставок","Oudrew-Man Betting","С 2021"],["Betradar (Sportradar)","Спортивный фид","Castlebet","Иконка Betradar в навигации сайта"],["Kambi","Спортсбук","Sunbet","Через Bede"],["Evolution","Live-казино","Sunbet","Через Bede"],["Habanero","Слоты","Sunbet","Через Bede"],["Pariplay","Контент, агрегация","Sunbet","Через Bede"],["Xtremepush","CRM","Sunbet","Через партнёрство с Bede"],["Spribe (Aviator)","Crash-игра","Castlebet, Premier Bet, Spin City и др.","Aviator есть почти у всех операторов"]];
+document.getElementById('b2b').innerHTML=B2B.map(r=>`<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td>${esc(r[3])}</td></tr>`).join('');
+
+/* ---- stack labels ---- */
+const label=()=>{for(const t of document.querySelectorAll('table.stack')){const h=[...t.querySelectorAll('thead th')].map(th=>th.textContent);for(const tr of t.querySelectorAll('tbody tr'))[...tr.children].forEach((td,i)=>td.dataset.l=h[i]||'')}};
+const mo=new MutationObserver(label);mo.observe(document.getElementById('main'),{childList:true,subtree:true});label();
+
+/* ---- tabs and routing ---- */
+const countries=[...document.querySelectorAll('.country')];
+const ctabs=document.getElementById('ctabs'),stabs=document.getElementById('stabs');
+ctabs.innerHTML=countries.map(c=>`<button role="tab" id="ct-${c.dataset.country}" data-c="${c.dataset.country}">${esc(c.dataset.name)}</button>`).join('');
+const show=(cid,sid)=>{const c=countries.find(x=>x.dataset.country===cid)||countries[0];
+ const secs=[...c.querySelectorAll('section')];const s=secs.find(x=>x.dataset.sec===sid)||secs[0];
+ countries.forEach(x=>x.hidden=x!==c);secs.forEach(x=>x.hidden=x!==s);
+ [...ctabs.children].forEach(b=>b.setAttribute('aria-selected',b.dataset.c===c.dataset.country));
+ stabs.innerHTML=secs.map(x=>`<button role="tab" id="st-${x.dataset.sec}" data-s="${x.dataset.sec}" aria-selected="${x===s}">${esc(x.dataset.title)}</button>`).join('');
+ stabs.querySelector('[aria-selected=true]')?.scrollIntoView({block:'nearest',inline:'nearest'});
+ document.title=`${c.dataset.name}: ${s.dataset.title}`;return [c.dataset.country,s.dataset.sec]};
+const fromHash=()=>{const h=location.hash.slice(1);const [cid,...rest]=h.split('-');show(cid,rest.join('-'))};
+const go=(cid,sid)=>{const [c,s]=show(cid,sid);const h=`#${c}-${s}`;if(location.hash!==h)history.replaceState(null,'',h);window.scrollTo({top:0})};
+ctabs.addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(b)go(b.dataset.c,'')});
+stabs.addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b)go(countries.find(c=>!c.hidden).dataset.country,b.dataset.s)});
+stabs.addEventListener('keydown',e=>{if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;const bs=[...stabs.children];const i=bs.findIndex(b=>b.getAttribute('aria-selected')==='true');const n=bs[(i+(e.key==='ArrowRight'?1:bs.length-1))%bs.length];n.click();stabs.querySelector('[aria-selected=true]')?.focus()});
+window.addEventListener('hashchange',fromHash);fromHash();
+}
+</script>
+</body>
+</html>
