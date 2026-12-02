@@ -362,8 +362,8 @@ document.getElementById('prelim').addEventListener('change',ev=>{prelim=ev.targe
 let data=EXPORT?{main:EXPORT.main,ban:EXPORT.ban,proc:EXPORT.proc}:snapData();
 function refresh(){const sk=sel&&sel.key,rk=selR&&{f:selR.f,n:selR.s&&selR.s.name};build(data);attach();legend();
  if(sk){sel=ents.find(e=>e.key===sk)||null;selR=null;if(sel&&rk){const s=rk.n?sel.sub.find(x=>x.name===rk.n):null;selR={f:rk.f,s};showRegion()}else showCountry(sel)}dirty=true}
-(WORLD?Promise.resolve(WORLD):fetch('world.json').then(r=>r.json())).then(w=>{feats=topojson.feature(w,w.objects.countries).features;feats.forEach(f=>{f.b=d3.geoBounds(f);polyIds.add(f.id)});
- mesh=topojson.mesh(w,w.objects.countries,(a,b)=>a!==b);size();mkHatch();refresh();requestAnimationFrame(tick)});
+(WORLD?Promise.resolve(WORLD):fetch('world.json').then(r=>r.json())).then(w=>{{const grp={};for(const g of w.objects.countries.geometries)(grp[g.id]=grp[g.id]||[]).push(g);feats=Object.entries(grp).map(([id,gs])=>gs.length>1?{type:'Feature',id,properties:gs[0].properties,geometry:topojson.merge(w,gs)}:topojson.feature(w,gs[0]))}feats.forEach(f=>{f.b=d3.geoBounds(f);polyIds.add(f.id)});
+ mesh=topojson.mesh(w,w.objects.countries,(a,b)=>a!==b&&a.id!==b.id);size();mkHatch();refresh();requestAnimationFrame(tick)});
 
 /* live data from Google Sheets */
 const valuesOf=p=>{if(!p)return null;if(typeof p==='string'){try{return valuesOf(JSON.parse(p))}catch(_){return null}}
