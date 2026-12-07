@@ -349,7 +349,7 @@ document.getElementById('zre').onclick=()=>{sel=null;selR=null;kPrev=null;emptyC
 const q=document.getElementById('q'),res=document.getElementById('res');
 q.addEventListener('input',()=>{const s=norm(q.value);res.replaceChildren();if(!s){res.style.display='none';return}
  const pool=ents.map(e=>({e,n:e.name,alt:e.jur,m:e.ver||prelim?e.label:''})).concat(subIndex.filter(e=>e.ver||prelim).map(e=>({e,n:e.name,m:e.parentEnt.name})));
- const hits=pool.filter(o=>norm(o.n).includes(s)||norm(o.alt||'').includes(s)).slice(0,12);
+ const sc=o=>{const n=norm(o.n),a=norm(o.alt||'');return n===s||a===s?0:n.startsWith(s)||a.startsWith(s)?1:2};const hits=pool.filter(o=>norm(o.n).includes(s)||norm(o.alt||'').includes(s)).sort((x,y)=>sc(x)-sc(y)).slice(0,12);
  for(const o of hits){const b=el('button');b.setAttribute('role','option');const vis=o.e.ver||prelim;const s2=el('span','sw'+(vis&&PATC[o.e.cat]?' '+o.e.cat:''));if(vis&&o.e.cat&&!PATC[o.e.cat])s2.style.background='var(--'+o.e.cat+')';b.append(s2,el('span',null,o.n),el('small',null,vis?(o.m||''):'не проверено'));
   b.onclick=()=>{res.style.display='none';q.value=o.n;select(o.e)};res.append(b)}
  if(!hits.length)res.append(el('button',null,'Ничего не найдено'));res.style.display='block'});
